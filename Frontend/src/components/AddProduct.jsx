@@ -1,9 +1,16 @@
 import React from 'react'
-
-const AddProduct = () => {
+import{useState} from 'react'
+const AddProduct = ({handleClick}) => {
+    const [close, setClose] = useState(false)
+    function handleClose(e){
+        setClose(true)
+    }
   return (
-    <div>
-        <form className='min-w-full'>
+    <div className='fixed inset-0 bg-black/50 min-w-full flex flex-col justify-start items-center overflow-y-auto pb-5'>
+        <div className='flex min-w-full justify-end mt-5 mr-10'>
+            <button onClick={handleClick}className='bg-white px-3 pb-2 rounded-lg text-3xl shadow-lg'>&times;</button>
+        </div>
+        <form className=''>
             <div className='flex flex-col gap-y-10 '>
                 <div className='bg-gray-100 px-10 py-5 rounded-sm'>
                     <div>

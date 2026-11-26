@@ -19,7 +19,8 @@ const ViewItems = () => {
     // products.map((prod)=>console.log(prod.product.code))
     function handleClick(e){
         e.preventDefault()
-        setShowInputForm(true)
+        setShowInputForm(prev=>!prev)
+        console.log("close")
     }
     function addItem(){
         try {
@@ -71,8 +72,8 @@ const ViewItems = () => {
                 </tbody>
             </table>
         </div>
-        { showInputForm ? <AddProduct /> : false}
-        {/* <AddProduct/> */}
+        { showInputForm ? <AddProduct handleClick={handleClick}/> : false}
+        {/* <AddProduct setShowInputForm={setShowInputForm} showInputForm={showInputForm}/> */}
         
     </div>
   )
