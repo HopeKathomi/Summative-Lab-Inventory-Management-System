@@ -1,41 +1,49 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import AddProduct from './AddProduct'
+import UpdateProduct from './UpdateProduct'
 
 const ViewItems = () => {
 
     const [products, setProducts] = useState([])
     const [newProduct, setNewProduct] = useState([])
     const [showInputForm, setShowInputForm] = useState(false)
+    const [barCode, setBarCode] = useState(30000000000000)
 
-  
-    useEffect(()=>{
+    function fetchData(){
         fetch("http://127.0.0.1:5000/")
         .then(res=>res.json())
         .then(data => setProducts(data))
+    }
+
+    useEffect(()=>{
+       fetchData() 
     },[])
 
     // console.log(products)
     // products.map((prod)=>console.log(prod.product.code))
-    function handleClick(e){
-        e.preventDefault()
+    function handleClick(){
+        // e.preventDefault()
         setShowInputForm(prev=>!prev)
+        setBarCode(prev => prev + 1)
         console.log("close")
     }
-    function addItem(){
-        try {
-            fetch("http://127.0.0.1:5000/addProduct", {
-            method : "POST",
-            headers : {"Content-Type" : "application/json"},
-            body : JSON.stringify(newProduct)
-            })
-            .then(res=>res.json())
-            .then(data => console.log(data))
-        } catch (error){
-            console.error("Request failed: ", error)
-        }
+
+
+    // function addItem(){
+    //     try {
+    //         fetch("http://127.0.0.1:5000/addProduct", {
+    //         method : "POST",
+    //         headers : {"Content-Type" : "application/json"},
+    //         body : JSON.stringify(newProduct)
+    //         })
+    //         .then(res=>res.json())
+    //         .then(data => console.log(data))
+    //     } catch (error){
+    //         console.error("Request failed: ", error)
+    //     }
         
-    }
+    // }
   return (
     <div className='flex flex-col items-center py-10'>
         <div>
@@ -72,8 +80,9 @@ const ViewItems = () => {
                 </tbody>
             </table>
         </div>
-        { showInputForm ? <AddProduct handleClick={handleClick}/> : false}
+        { showInputForm ? <AddProduct handleClick={handleClick} fetchData={fetchData} barCode={barCode}/> : false}
         {/* <AddProduct setShowInputForm={setShowInputForm} showInputForm={showInputForm}/> */}
+        <UpdateProduct products={products}/>
         
     </div>
   )
