@@ -1,15 +1,16 @@
 import React from 'react'
+// import { useLocation } from "react-router-dom";
 
 const UpdateProduct = () => {
 
-  function getData(){
-    // query external database to get more information
+  function viewProduct(){
+    fetch("")
   }
   return (
     <div className='min-w-full'>
       <div className='flex flex-row bg-gray-100 justify-center shadow-sm gap-10 mx-40'>
         <div className='bg-white rounded-sm w-40'>
-          Product catalog
+          nav
         </div>
         <div className='flex flex-col gap-2 w-150'>
           <div className='bg-white rounded-sm'>
