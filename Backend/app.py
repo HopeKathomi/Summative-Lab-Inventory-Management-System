@@ -3,6 +3,7 @@ from flask_cors import CORS
 from Database.array_storage import products
 import Database.array_storage as storage
 import requests
+import pprint
 
 app = Flask(__name__)
 CORS(app)
@@ -41,13 +42,31 @@ def updateProduct(code):
    for products in local_storage:
       if products["product"]["code"] == code:
          for field in fieldsToBeAdded:
-            if not products.get(field) and productData.get(field):
+            if not products["product"].get(field) and productData.get(field):
                products["product"][field] = productData[field]
-   print("UPDATED PRODUCT:", local_storage)
-   return jsonify({"code":products}),200
+         save_to_local_file()
+         # print(local_storage["product"])
+         return jsonify({"selectedProduct":products["product"]}),200
+
+# @app.route("/deleteProduct/<string:code>", methods=["DELETE"])
+# def Deleteproduct(code):
+#    print("DELETE CODE:", code)
+
+#    for index, local_product in enumerate(local_storage):
+
+#       if local_product["product"]["code"] == code:
+
+#          deleted_product = local_storage.pop(index)
+
+#          save_to_local_file()
+
+#          return jsonify({
+#                "message": "Product deleted successfully",
+#                "deletedProduct": deleted_product
+#          }), 200
 
 def save_to_local_file():
-   string_data = "products = " + str(local_storage)
+   string_data = "products = " + pprint.pformat(local_storage,sort_dicts=False)
 
    with open(storage.__file__, "w") as file:
     file.write(string_data)

@@ -32,10 +32,6 @@ const ViewItems = () => {
         console.log("close")
     }
 
-    function getData(){
-        pass
-    }
-
    async function handleProductClick(prod) {
         setSelectedCode(prod.product.code);
         try {
@@ -45,7 +41,8 @@ const ViewItems = () => {
             }
             )
         .then(res => res.json())
-        .then(data=>setNewData(data))
+        .then(data=> setNewData(data))
+            
         }
         
         catch(error){
@@ -98,10 +95,10 @@ const ViewItems = () => {
         {showUpdateForm && (
             <UpdateProduct
                 selectedItemCode={selectedCode}
-                onClose={() => setShowUpdateForm(false)}
+                onClose={() => setShowUpdateForm(false)} newData={newData}
             />
         )}
-        <UpdateProduct products={products}/>
+        {/* <UpdateProduct products={products}/> */}
         
     </div>
   )

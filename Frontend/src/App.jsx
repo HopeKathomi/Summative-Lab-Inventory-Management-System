@@ -11,8 +11,7 @@ function App() {
     <div className='bg-gray-100 '>
       <Routes>
         <Route path="/" element={<ViewItems />} />
-        {/* <Route path="/add-product" element={<ViewItems />} /> */}
-            {/* <Route path="/products/:code" element={<UpdateProduct />} /> */}
+        {/* <Route path="/update-product" element={<UpdateProduct/>} /> */}
       </Routes>
     </div>
   )
