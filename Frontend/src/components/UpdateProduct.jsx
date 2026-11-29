@@ -4,16 +4,17 @@ import { useLocation } from "react-router-dom";
 const UpdateProduct = ({newData, onClose}) => {
   console.log(newData)
 
-  function handleDelete(){
+  function handleDelete(code){
     fetch(`http://127.0.0.1:5000/deleteProduct/${code}`,{
       method:"DELETE",
     })
     .then(res=>res.json())
     .then(data=>console.log(data))
+    onClose()
   }
 
   return (
-    <div className='min-w-full fixed onset-0 bg-black/50 min-h-full flex justify-center items-center'>
+    <div className='min-w-full fixed inset-0 bg-black/50 min-h-full flex justify-center items-center'>
       <div className='flex flex-row bg-gray-100 justify-center shadow-sm gap-10 mx-40 py-4 px-4 rounded-sm'>
         <div className='bg-white rounded-sm w-40 flex flex-col items-center py-4'>
           <button className='bg-blue-300 py-2 px-1 rounded-sm' onClick={onClose}>View Catalogue</button>
@@ -48,7 +49,7 @@ const UpdateProduct = ({newData, onClose}) => {
           </div>
         </div>
         <div className='flex flex-col justify-end'>
-          <button className='bg-red-300 py-1 px-4 rounded-sm'>Delete</button>
+          <button className='bg-red-300 py-1 px-4 rounded-sm' onClick={()=>handleDelete(newData.selectedProduct?.code)}>Delete</button>
         </div>
       </div>
       
