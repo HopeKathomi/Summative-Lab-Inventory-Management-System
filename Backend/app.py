@@ -7,6 +7,12 @@ import pprint
 
 app = Flask(__name__)
 CORS(app)
+CORS(
+    app,
+    resources={r"/*": {"origins": ["http://localhost:5173"]}},
+    methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type"]
+)
 
 local_storage = products
 fieldsToBeAdded = [
@@ -48,22 +54,22 @@ def updateProduct(code):
          # print(local_storage["product"])
          return jsonify({"selectedProduct":products["product"]}),200
 
-# @app.route("/deleteProduct/<string:code>", methods=["DELETE"])
-# def Deleteproduct(code):
-#    print("DELETE CODE:", code)
+@app.route("/deleteProduct/<string:code>", methods=["DELETE"])
+def Deleteproduct(code):
+   print("DELETE CODE:", code)
 
-#    for index, local_product in enumerate(local_storage):
+   for index, local_product in enumerate(local_storage):
 
-#       if local_product["product"]["code"] == code:
+      if local_product["product"]["code"] == code:
 
-#          deleted_product = local_storage.pop(index)
+         deleted_product = local_storage.pop(index)
 
-#          save_to_local_file()
+         save_to_local_file()
 
-#          return jsonify({
-#                "message": "Product deleted successfully",
-#                "deletedProduct": deleted_product
-#          }), 200
+         return jsonify({
+               "message": "Product deleted successfully",
+               "deletedProduct": deleted_product
+         }), 200
 
 def save_to_local_file():
    string_data = "products = " + pprint.pformat(local_storage,sort_dicts=False)
