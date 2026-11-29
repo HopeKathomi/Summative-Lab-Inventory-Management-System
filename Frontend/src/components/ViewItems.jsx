@@ -23,7 +23,6 @@ const ViewItems = () => {
     // console.log(products)
     // products.map((prod)=>console.log(prod.product.code))
     function handleClick(){
-        // e.preventDefault()
         setShowInputForm(prev=>!prev)
         setBarCode(prev => prev + 1)
         console.log("close")
@@ -49,9 +48,9 @@ const ViewItems = () => {
         <div>
             <button className='bg-blue-200 py-3 px-3 rounded-lg hover:bg-blue-300' onClick={handleClick}>Add product</button>
         </div>
-        <div className='flex justify-center items center my-10 mx-40 py-5 px-10 shadow-sm'>
+        <div className='flex justify-center items center my-10 mx-40 py-5 px-10 shadow-sm bg-white'>
             <table className='text-left min-w-full'>
-                <thead className='bg-gray-100'>
+                <thead className='bg-gray-300'>
                     <tr>
                         <th className='py-5 px-10'>BARCODE</th>
                         <th>PRODUCT NAME</th>
